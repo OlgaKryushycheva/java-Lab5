@@ -6,18 +6,18 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
- * A simple calendar that stores information about weekends and holidays
- * using instances of an inner class.
+ * Простий календар, у якому зберігається інформація про свята та вихідні дні
+ * використовує сутність з внутрішнім класом.
  */
 public class Calendar {
     private final List<MarkedDay> markedDays = new ArrayList<>();
 
     /**
-     * Adds a new holiday entry to the calendar.
+     * додавання нового свята.
      *
-     * @param date        the calendar date
-     * @param description a description of the holiday
-     * @return the created {@link MarkedDay} entry
+     * @param date        дата календаря
+     * @param description опис свята
+     * @return створеного {@link MarkedDay}
      */
     public MarkedDay addHoliday(LocalDate date, String description) {
         Objects.requireNonNull(date, "date");
@@ -26,21 +26,21 @@ public class Calendar {
     }
 
     /**
-     * Marks a date as a weekend with a default description.
+     * позначення дати як вихідного з дефолтним описом.
      *
-     * @param date the calendar date
-     * @return the created {@link MarkedDay} entry
+     * @param date дата календаря
+     * @return створеного {@link MarkedDay} entry
      */
     public MarkedDay addWeekend(LocalDate date) {
-        return addWeekend(date, "Weekend");
+        return addWeekend(date, "Вихідний день");
     }
 
     /**
-     * Marks a date as a weekend with a custom description.
+     * Позначення дати як вихідного дня з катомним описом.
      *
-     * @param date        the calendar date
-     * @param description a description of the weekend day
-     * @return the created {@link MarkedDay} entry
+     * @param date        календарна дата
+     * @param description опис вихідного
+     * @return створеного {@link MarkedDay}
      */
     public MarkedDay addWeekend(LocalDate date, String description) {
         Objects.requireNonNull(date, "date");
@@ -49,7 +49,7 @@ public class Calendar {
     }
 
     /**
-     * Returns all days marked as holidays.
+     * Поверенення всіх днів, позначених як свята.
      */
     public List<MarkedDay> getHolidays() {
         return markedDays.stream()
@@ -59,7 +59,7 @@ public class Calendar {
     }
 
     /**
-     * Returns all days marked as weekends.
+     * Поверенення всіх днів, позначених як вихідні.
      */
     public List<MarkedDay> getWeekends() {
         return markedDays.stream()
@@ -69,7 +69,7 @@ public class Calendar {
     }
 
     /**
-     * Returns all marked days sorted by date.
+     * Поверенення всіх позначених днів.
      */
     public List<MarkedDay> getAllMarkedDays() {
         return markedDays.stream()
@@ -84,7 +84,7 @@ public class Calendar {
     }
 
     /**
-     * Inner class describing a calendar day that has been marked as a weekend or holiday.
+     * Внутрішній клас, що описує календарний день, позначений як вихідний або свято.
      */
     public class MarkedDay {
         private final LocalDate date;
@@ -124,11 +124,11 @@ public class Calendar {
     }
 
     /**
-     * Type of day stored in the calendar.
+     * Тип дня, що зберігається в календарі.
      */
     public enum DayCategory {
-        WEEKEND("Weekend"),
-        HOLIDAY("Holiday");
+        WEEKEND("Вихідний день"),
+        HOLIDAY("Свято");
 
         private final String displayName;
 
