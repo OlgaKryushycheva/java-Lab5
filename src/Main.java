@@ -2,6 +2,8 @@ import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args) {
+        System.out.println("Лабораторна робота 5\n");
+
         Calendar calendar = new Calendar();
 
         calendar.addWeekend(LocalDate.of(2024, 10, 12));
